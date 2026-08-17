@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site Visit Explainer — Slides</title>
+<style>
+  /* Deterministic rendering: no motion at screenshot time */
+  * { animation: none !important; transition: none !important; }
+  html, body { margin: 0; padding: 0; background: #081420; overflow: hidden; }
+  body {
+    font-family: 'Inter', 'Roboto', 'Noto Sans', 'Liberation Sans', 'DejaVu Sans', sans-serif;
+    color: #EAF2F8;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .scene {
+    position: absolute; inset: 0;
+    width: 1920px; height: 1080px;
+    display: none; overflow: hidden;
+    background:
+      radial-gradient(1600px 900px at 30% 10%, #0E2438 0%, rgba(14,36,56,0) 60%),
+      linear-gradient(160deg, #0B1D2E 0%, #081420 70%, #060F19 100%);
+  }
+  .scene.active { display: block; }
+
+  /* ---------- shared chrome ---------- */
+  .bgart { position: absolute; inset: 0; pointer-events: none; }
+  .rfp-chip {
+    position: absolute; top: 158px; right: 160px;
+    font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace;
+    font-size: 24px; letter-spacing: 1px; color: #8FA8BC;
+    background: rgba(16,42,64,.55); border: 1px solid #1E3A52;
+    border-radius: 8px; padding: 10px 18px;
+  }
+  .eyebrow {
+    font-size: 28px; font-weight: 700; letter-spacing: 6px;
+    color: #2DD4BF; text-transform: uppercase; margin: 0 0 18px 0;
+  }
+  .headline { font-size: 84px; font-weight: 800; line-height: 1.06; margin: 0; letter-spacing: -1px; }
+  .chrome { position: absolute; top: 150px; left: 160px; max-width: 1300px; }
+  .caption {
+    position: absolute; left: 160px; bottom: 150px; max-width: 1400px;
+    background: rgba(13,31,47,.88);
+    border-left: 8px solid #2DD4BF;
+    border-radius: 0 12px 12px 0;
+    padding: 22px 36px;
+    font-size: 36px; font-weight: 600; color: #D9E7F1;
+  }
+  .muted { color: #8FA8BC; }
+  .mono  { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
+
+  /* ---------- scene 1 ---------- */
+  #s1 .center { position: absolute; left: 160px; right: 160px; top: 280px; text-align: left; }
+  #s1 .title { font-size: 128px; font-weight: 800; line-height: 1.04; letter-spacing: -2px; margin: 26px 0 0 0; }
+  #s1 .title .accent { color: #2DD4BF; }
+  #s1 .rule { width: 220px; height: 8px; background: #F5A623; border-radius: 4px; margin: 44px 0; }
+  #s1 .sub { font-size: 40px; font-weight: 500; color: #B9CBD9; margin: 0; }
+  #s1 .sub .mono { color: #8FA8BC; font-size: 36px; }
+  #s1 .foot { position: absolute; left: 160px; bottom: 170px; font-size: 30px; color: #8FA8BC; }
+  #s1 .foot b { color: #D9E7F1; font-weight: 600; }
+
+  /* ---------- scene 2 map ---------- */
+  #s2 .headline { font-size: 68px; }
+  #s2 .mapwrap { position: absolute; left: 150px; top: 350px; }
+  #s2 .side { position: absolute; right: 160px; top: 330px; width: 560px; }
+  #s2 .side .item { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 44px; }
+  #s2 .side .dot { flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; background: #2DD4BF; margin-top: 14px; }
+  #s2 .side .t1 { font-size: 36px; font-weight: 700; }
+  #s2 .side .t2 { font-size: 28px; color: #8FA8BC; margin-top: 6px; }
+
+  /* ---------- scene 3 wharf ---------- */
+  #s3 .headline { font-size: 64px; }
+  #s3 .diagram { position: absolute; left: 165px; top: 340px; }
+
+  /* ---------- scene 4 mission ---------- */
+  #s4 .card {
+    position: absolute; left: 380px; right: 380px; top: 240px;
+    background: rgba(16,42,64,.5); border: 2px solid #1E3A52; border-radius: 24px;
+    padding: 52px 80px 46px 80px; text-align: center;
+  }
+  #s4 .facility { display: inline-block; font-size: 30px; letter-spacing: 3px; color: #F5A623;
+    border: 2px solid #F5A623; border-radius: 10px; padding: 10px 26px; margin-bottom: 30px; }
+  #s4 .prog { font-size: 118px; font-weight: 800; letter-spacing: 2px; margin: 0; }
+  #s4 .prog-sub { font-size: 42px; font-weight: 600; color: #B9CBD9; margin: 16px 0 0 0; }
+  #s4 .divider { width: 160px; height: 6px; background: #2DD4BF; border-radius: 3px; margin: 32px auto; }
+  #s4 .line { font-size: 34px; color: #8FA8BC; margin: 0; }
+  #s4 .shield { position: absolute; left: 205px; top: 330px; opacity: .9; }
+
+  /* ---------- scene 5 scope ---------- */
+  #s5 .pipeline { position: absolute; left: 160px; top: 340px; display: flex; align-items: center; gap: 28px; }
+  #s5 .node { border: 3px solid #2DD4BF; border-radius: 16px; padding: 26px 56px;
+    font-size: 44px; font-weight: 700; background: rgba(45,212,191,.07); }
+  #s5 .arrow { font-size: 52px; color: #F5A623; font-weight: 700; }
+  #s5 .tiles { position: absolute; left: 160px; top: 545px; display: flex; gap: 36px; }
+  #s5 .tile { width: 330px; background: rgba(16,42,64,.55); border: 2px solid #1E3A52;
+    border-radius: 18px; padding: 34px 0 30px 0; text-align: center; }
+  #s5 .tile .lbl { font-size: 34px; font-weight: 700; margin-top: 20px; }
+
+  /* ---------- scene 6 why visit ---------- */
+  #s6 .cols { position: absolute; left: 160px; right: 160px; top: 350px; display: flex; gap: 44px; align-items: stretch; }
+  #s6 .col { flex: 1; border-radius: 20px; padding: 44px 48px; }
+  #s6 .col.paper { background: rgba(16,42,64,.35); border: 2px dashed #33506B; }
+  #s6 .col.real  { background: rgba(45,212,191,.08); border: 2px solid #2DD4BF; }
+  #s6 .col h3 { font-size: 42px; margin: 0 0 30px 0; font-weight: 700; }
+  #s6 .col.paper h3 { color: #8FA8BC; }
+  #s6 .li { display: flex; gap: 18px; align-items: flex-start; font-size: 32px; margin-bottom: 24px; color: #D9E7F1; }
+  #s6 .li .mk { flex: 0 0 auto; margin-top: 4px; }
+  #s6 .col.paper .li { color: #8FA8BC; }
+
+  /* ---------- scene 7 logistics ---------- */
+  #s7 .cards { position: absolute; left: 160px; right: 160px; top: 360px; display: flex; gap: 44px; }
+  #s7 .card { flex: 1; background: rgba(16,42,64,.55); border: 2px solid #1E3A52; border-radius: 20px;
+    padding: 48px 40px; text-align: center; }
+  #s7 .card .lbl { font-size: 36px; font-weight: 700; margin-top: 26px; }
+  #s7 .card .sub { font-size: 27px; color: #8FA8BC; margin-top: 12px; }
+
+  /* ---------- scene 8 security ---------- */
+  #s8 {
+    background:
+      radial-gradient(1400px 800px at 50% 45%, rgba(229,72,77,.10) 0%, rgba(229,72,77,0) 60%),
+      radial-gradient(1600px 900px at 30% 10%, #10222F 0%, rgba(14,36,56,0) 60%),
+      linear-gradient(160deg, #12151C 0%, #0B1016 70%, #070B10 100%);
+  }
+  #s8 .notice {
+    position: absolute; left: 250px; right: 250px; top: 232px;
+    background: rgba(20,22,28,.92);
+    border: 4px solid #F5A623; border-radius: 22px;
+    padding: 48px 70px 42px 70px; text-align: center;
+  }
+  #s8 .tag { display: flex; align-items: center; justify-content: center; gap: 20px; }
+  #s8 .tag .t { font-size: 30px; font-weight: 800; letter-spacing: 8px; color: #F5A623; }
+  #s8 .head { font-size: 88px; font-weight: 800; letter-spacing: 0; line-height: 1.05; margin: 26px 0 0 0; }
+  #s8 .zone { font-size: 40px; font-weight: 600; color: #D9E7F1; margin: 24px 0 0 0; }
+  #s8 .zone-sub { font-size: 26px; color: #8FA8BC; margin: 10px 0 0 0; }
+  #s8 .req {
+    margin: 36px auto 0 auto; max-width: 1240px;
+    background: #6E1A1E; border: 2px solid #E5484D; border-radius: 14px;
+    padding: 30px 44px;
+  }
+  #s8 .req .r1 { font-size: 44px; font-weight: 800; line-height: 1.25; }
+  #s8 .req .r2 { font-size: 38px; font-weight: 800; letter-spacing: 4px; color: #FFD9DB; margin-top: 10px; }
+  #s8 .confirm { font-size: 26px; color: #8FA8BC; margin: 30px 0 0 0; }
+
+  /* ---------- scene 9 closing ---------- */
+  #s9 .lines { position: absolute; left: 160px; top: 300px; }
+  #s9 .big { font-size: 96px; font-weight: 800; letter-spacing: -1px; line-height: 1.28; margin: 0; }
+  #s9 .big .accent { color: #2DD4BF; }
+  #s9 .rule { width: 220px; height: 8px; background: #F5A623; border-radius: 4px; margin: 52px 0; }
+  #s9 .foot1 { font-size: 32px; color: #8FA8BC; }
+  #s9 .foot2 { font-size: 30px; color: #5F7A90; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<!-- ============ SCENE 1 — TITLE ============ -->
+<div class="scene" id="s1">
+  <svg class="bgart" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <g stroke="#12293D" stroke-width="2" fill="none" opacity="0.9">
+      <path d="M0 880 Q 240 850 480 880 T 960 880 T 1440 880 T 1920 880"/>
+      <path d="M0 935 Q 240 905 480 935 T 960 935 T 1440 935 T 1920 935"/>
+      <path d="M0 990 Q 240 960 480 990 T 960 990 T 1440 990 T 1920 990"/>
+      <path d="M0 1045 Q 240 1015 480 1045 T 960 1045 T 1440 1045 T 1920 1045"/>
+    </g>
+    <g fill="#123049" opacity="0.55">
+      <circle cx="1650" cy="240" r="3"/><circle cx="1710" cy="300" r="3"/><circle cx="1770" cy="240" r="3"/>
+      <circle cx="1650" cy="360" r="3"/><circle cx="1710" cy="420" r="3"/><circle cx="1770" cy="360" r="3"/>
+      <circle cx="1590" cy="300" r="3"/><circle cx="1590" cy="420" r="3"/><circle cx="1650" cy="480" r="3"/>
+    </g>
+  </svg>
+  <div class="center">
+    <p class="eyebrow">Pre-Proposal · Job-Site Visit Briefing</p>
+    <h1 class="title">Why This <span class="accent">Site Visit</span><br>Exists</h1>
+    <div class="rule"></div>
+    <p class="sub"><span class="mono">RFP N4425526RA021</span>&ensp;·&ensp;CMP DB — Modify EHW-2 for SLCM-N (B7137)</p>
+  </div>
+  <div class="foot"><b>Naval Base Kitsap–Bangor · Washington</b>&ensp;·&ensp;A 90-second overview</div>
+</div>
+
+<!-- ============ SCENE 2 — MAP ============ -->
+<div class="scene" id="s2">
+  <div class="chrome">
+    <p class="eyebrow">Where the work happens</p>
+    <h2 class="headline">Hood Canal, Washington</h2>
+  </div>
+  <div class="rfp-chip">RFP N4425526RA021</div>
+
+  <div class="mapwrap">
+    <svg width="840" height="500" viewBox="0 0 940 560">
+      <!-- water -->
+      <rect x="0" y="0" width="940" height="560" rx="18" fill="#0E2438" stroke="#1E3A52" stroke-width="2"/>
+      <!-- Olympic Peninsula (west, left) -->
+      <path d="M0 30 L300 18 Q345 60 330 120 Q300 170 310 240 Q322 320 300 390 Q280 460 310 530 L0 545 Z"
+            fill="#14324A" stroke="#2A5578" stroke-width="3"/>
+      <!-- Kitsap Peninsula (center) -->
+      <path d="M430 40 Q470 80 452 150 Q436 210 460 260 Q495 300 480 370 Q462 430 500 480 Q540 520 520 552
+               L640 552 Q612 480 640 420 Q668 360 640 300 Q615 250 640 190 Q662 130 630 70 Q610 40 600 28 Z"
+            fill="#14324A" stroke="#2A5578" stroke-width="3"/>
+      <!-- mainland (east, right) -->
+      <path d="M780 20 L940 12 L940 548 L800 545 Q770 470 795 400 Q818 330 792 260 Q770 190 800 120 Q820 70 780 20 Z"
+            fill="#14324A" stroke="#2A5578" stroke-width="3"/>
+      <!-- water labels -->
+      <text x="365" y="330" fill="#5F87A8" font-size="26" font-style="italic" transform="rotate(-72 385 330)">Hood Canal</text>
+      <text x="672" y="300" fill="#5F87A8" font-size="26" font-style="italic" transform="rotate(-90 700 300)">Puget Sound</text>
+      <!-- land labels -->
+      <text x="60" y="300" fill="#7E97AB" font-size="28" font-weight="600">Olympic</text>
+      <text x="60" y="336" fill="#7E97AB" font-size="28" font-weight="600">Peninsula</text>
+      <text x="508" y="330" fill="#7E97AB" font-size="24" font-weight="600" transform="rotate(80 528 330)">Kitsap Pen.</text>
+      <!-- Seattle -->
+      <circle cx="812" cy="330" r="9" fill="#8FA8BC"/>
+      <text x="832" y="340" fill="#8FA8BC" font-size="26">Seattle</text>
+      <!-- Bangor pin -->
+      <circle cx="452" cy="205" r="34" fill="none" stroke="#F5A623" stroke-width="3" opacity="0.55"/>
+      <circle cx="452" cy="205" r="17" fill="#F5A623"/>
+      <circle cx="452" cy="205" r="7" fill="#081420"/>
+      <line x1="470" y1="188" x2="560" y2="128" stroke="#F5A623" stroke-width="2.5"/>
+      <rect x="560" y="92" width="330" height="58" rx="10" fill="#0B1D2E" stroke="#F5A623" stroke-width="2"/>
+      <text x="580" y="130" fill="#F5C15C" font-size="27" font-weight="700">Naval Base Kitsap–Bangor</text>
+      <!-- compass -->
+      <g transform="translate(886 480)">
+        <circle r="26" fill="none" stroke="#33506B" stroke-width="2"/>
+        <path d="M0 -20 L8 8 L0 2 L-8 8 Z" fill="#8FA8BC"/>
+        <text x="-9" y="-32" fill="#8FA8BC" font-size="22" font-weight="700">N</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="side">
+    <div class="item"><div class="dot"></div><div><div class="t1">Naval Base Kitsap–Bangor</div><div class="t2">Silverdale, Washington</div></div></div>
+    <div class="item"><div class="dot"></div><div><div class="t1">Hood Canal waterfront</div><div class="t2">Over-water, pier-supported facility</div></div></div>
+    <div class="item"><div class="dot"></div><div><div class="t1">NAVFAC Northwest</div><div class="t2">Soliciting agency for the RFP</div></div></div>
+  </div>
+
+  <div class="caption">Design-build project · Naval Base Kitsap–Bangor, Silverdale, WA</div>
+</div>
+
+<!-- ============ SCENE 3 — THE WHARF ============ -->
+<div class="scene" id="s3">
+  <div class="chrome">
+    <p class="eyebrow">The facility</p>
+    <h2 class="headline">EHW-2 — Explosives Handling Wharf 2</h2>
+  </div>
+  <div class="rfp-chip">RFP N4425526RA021</div>
+
+  <div class="diagram">
+    <svg width="1590" height="520" viewBox="0 0 1590 520">
+      <!-- sky -->
+      <rect x="0" y="0" width="1590" height="315" fill="#0C2235"/>
+      <!-- water -->
+      <rect x="0" y="315" width="1590" height="150" fill="#0E2C44"/>
+      <g stroke="#1D466A" stroke-width="2.5" fill="none" opacity="0.8">
+        <path d="M20 345 Q 90 337 160 345 T 300 345 T 440 345 T 580 345"/>
+        <path d="M1180 355 Q 1250 347 1320 355 T 1460 355 T 1580 355"/>
+        <path d="M60 395 Q 130 387 200 395 T 340 395 T 480 395"/>
+        <path d="M1240 405 Q 1310 397 1380 405 T 1540 405"/>
+      </g>
+      <!-- seabed -->
+      <rect x="0" y="465" width="1590" height="55" fill="#123049"/>
+      <path d="M0 465 L1590 465" stroke="#2A5578" stroke-width="3"/>
+      <!-- piles -->
+      <g fill="#1B3D5B" stroke="#2A5578" stroke-width="2">
+        <rect x="345" y="292" width="26" height="180"/>
+        <rect x="475" y="292" width="26" height="180"/>
+        <rect x="605" y="292" width="26" height="180"/>
+        <rect x="735" y="292" width="26" height="180"/>
+        <rect x="865" y="292" width="26" height="180"/>
+        <rect x="995" y="292" width="26" height="180"/>
+        <rect x="1125" y="292" width="26" height="180"/>
+      </g>
+      <!-- deck -->
+      <rect x="300" y="268" width="900" height="28" fill="#25506F" stroke="#3A6D94" stroke-width="2.5"/>
+      <!-- covered superstructure -->
+      <path d="M380 268 L380 120 Q380 74 430 68 L1050 68 Q1100 74 1100 120 L1100 268 Z"
+            fill="#16354F" stroke="#3A6D94" stroke-width="3"/>
+      <path d="M380 132 L1100 132" stroke="#274F6E" stroke-width="2.5"/>
+      <rect x="435" y="160" width="580" height="108" fill="#0B1D2E" stroke="#274F6E" stroke-width="2.5"/>
+      <!-- crane rail hint -->
+      <path d="M435 160 L1015 160" stroke="#3A6D94" stroke-width="4"/>
+      <!-- submarine silhouette in open water -->
+      <g opacity="0.92">
+        <path d="M70 322 Q100 302 175 302 L270 302 Q310 305 324 322 Q310 340 270 342 L175 342 Q100 342 70 322 Z" fill="#0A1520" stroke="#22405C" stroke-width="2"/>
+        <rect x="170" y="268" width="34" height="38" rx="6" fill="#0A1520" stroke="#22405C" stroke-width="2"/>
+      </g>
+      <!-- callouts -->
+      <g stroke="#2DD4BF" stroke-width="2.5">
+        <line x1="740" y1="98" x2="1155" y2="98"/>
+        <line x1="1200" y1="282" x2="1300" y2="240"/>
+        <line x1="1138" y1="430" x2="1300" y2="430"/>
+      </g>
+      <g fill="#9BE8DC" font-size="29" font-weight="600">
+        <text x="1170" y="106">Covered high-bay enclosure</text>
+        <text x="1312" y="236">Pier deck</text>
+        <text x="1312" y="424">Support piles</text>
+      </g>
+      <text x="70" y="445" fill="#5F87A8" font-size="30" font-style="italic">Hood Canal</text>
+    </svg>
+  </div>
+
+  <div class="caption">One of the most specialized waterfront facilities in the country</div>
+</div>
+
+<!-- ============ SCENE 4 — MISSION ============ -->
+<div class="scene" id="s4">
+  <div class="chrome">
+    <p class="eyebrow">The mission</p>
+  </div>
+  <div class="rfp-chip">RFP N4425526RA021</div>
+
+  <svg class="bgart" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <g fill="none" stroke="#12293D" stroke-width="2" opacity="0.8">
+      <circle cx="960" cy="620" r="430"/>
+      <circle cx="960" cy="620" r="330"/>
+    </g>
+  </svg>
+
+  <div class="card">
+    <div class="facility">FACILITY&ensp;B7137</div>
+    <h2 class="prog">SLCM-N</h2>
+    <p class="prog-sub">Sea-Launched Cruise Missile — Nuclear</p>
+    <div class="divider"></div>
+    <p class="line">EHW-2 is being modified so the facility can support this program.</p>
+  </div>
+
+  <div class="caption">Part of the nation's strategic deterrent</div>
+</div>
+
+<!-- ============ SCENE 5 — SCOPE ============ -->
+<div class="scene" id="s5">
+  <div class="chrome">
+    <p class="eyebrow">Design-build scope</p>
+    <h2 class="headline">What the job entails</h2>
+  </div>
+  <div class="rfp-chip">RFP N4425526RA021</div>
+
+  <div class="pipeline">
+    <div class="node">Design</div><div class="arrow">→</div>
+    <div class="node">Engineer</div><div class="arrow">→</div>
+    <div class="node">Construct</div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile">
+      <svg width="86" height="86" viewBox="0 0 86 86"><g stroke="#2DD4BF" stroke-width="5" fill="none">
+        <path d="M16 20 H70 M16 66 H70 M28 20 V66 M58 20 V66"/></g></svg>
+      <div class="lbl">Structural</div>
+    </div>
+    <div class="tile">
+      <svg width="86" height="86" viewBox="0 0 86 86"><g stroke="#2DD4BF" stroke-width="5" fill="none">
+        <circle cx="43" cy="43" r="17"/><circle cx="43" cy="43" r="6"/>
+        <path d="M43 26 V14 M43 60 V72 M26 43 H14 M60 43 H72 M31 31 L22 22 M55 55 L64 64 M55 31 L64 22 M31 55 L22 64"/></g></svg>
+      <div class="lbl">Mechanical</div>
+    </div>
+    <div class="tile">
+      <svg width="86" height="86" viewBox="0 0 86 86"><path d="M48 10 L24 48 H40 L36 76 L62 36 H46 Z"
+        fill="none" stroke="#2DD4BF" stroke-width="5" stroke-linejoin="round"/></svg>
+      <div class="lbl">Electrical</div>
+    </div>
+    <div class="tile">
+      <svg width="86" height="86" viewBox="0 0 86 86"><g stroke="#2DD4BF" stroke-width="5" fill="none">
+        <rect x="20" y="38" width="46" height="34" rx="6"/>
+        <path d="M30 38 V28 Q30 14 43 14 Q56 14 56 28 V38"/></g></svg>
+      <div class="lbl">Security</div>
+    </div>
+  </div>
+
+  <div class="caption">One team — engineering design through construction, on an active base</div>
+</div>
+
+<!-- ============ SCENE 6 — WHY VISIT ============ -->
+<div class="scene" id="s6">
+  <div class="chrome">
+    <p class="eyebrow">The site visit</p>
+    <h2 class="headline">Why walk the site?</h2>
+  </div>
+  <div class="rfp-chip">RFP N4425526RA021</div>
+
+  <div class="cols">
+    <div class="col paper">
+      <h3>From the documents</h3>
+      <div class="li"><span class="mk"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="3" y="3" width="20" height="20" rx="4" fill="none" stroke="#8FA8BC" stroke-width="2.5"/></svg></span>Drawings &amp; specifications</div>
+      <div class="li"><span class="mk"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="3" y="3" width="20" height="20" rx="4" fill="none" stroke="#8FA8BC" stroke-width="2.5"/></svg></span>Assumptions about conditions</div>
+      <div class="li"><span class="mk"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="3" y="3" width="20" height="20" rx="4" fill="none" stroke="#8FA8BC" stroke-width="2.5"/></svg></span>Questions without answers</div>
+    </div>
+    <div class="col real">
+      <h3>From the wharf itself</h3>
+      <div class="li"><span class="mk"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 14 L11 21 L23 5" fill="none" stroke="#2DD4BF" stroke-width="3.5" stroke-linecap="round"/></svg></span>Existing conditions, as they really are</div>
+      <div class="li"><span class="mk"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 14 L11 21 L23 5" fill="none" stroke="#2DD4BF" stroke-width="3.5" stroke-linecap="round"/></svg></span>Access, staging &amp; laydown space</div>
+      <div class="li"><span class="mk"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 14 L11 21 L23 5" fill="none" stroke="#2DD4BF" stroke-width="3.5" stroke-linecap="round"/></svg></span>Over-water logistics</div>
+      <div class="li"><span class="mk"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 14 L11 21 L23 5" fill="none" stroke="#2DD4BF" stroke-width="3.5" stroke-linecap="round"/></svg></span>Security &amp; operational constraints</div>
+    </div>
+  </div>
+
+  <div class="caption">Real conditions shape a smart, competitive proposal</div>
+</div>
+
+<!-- ============ SCENE 7 — LOGISTICS ============ -->
+<div class="scene" id="s7">
+  <div class="chrome">
+    <p class="eyebrow">Attending</p>
+    <h2 class="headline">What to expect on the day</h2>
+  </div>
+  <div class="rfp-chip">RFP N4425526RA021</div>
+
+  <div class="cards">
+    <div class="card">
+      <svg width="110" height="110" viewBox="0 0 110 110"><g stroke="#2DD4BF" stroke-width="5" fill="none">
+        <rect x="18" y="24" width="74" height="62" rx="10"/>
+        <circle cx="42" cy="50" r="10"/>
+        <path d="M30 74 Q42 62 54 74 M62 44 H84 M62 60 H84"/></g></svg>
+      <div class="lbl">Base-access screening</div>
+      <div class="sub">Submitted &amp; approved in advance</div>
+    </div>
+    <div class="card">
+      <svg width="110" height="110" viewBox="0 0 110 110"><g stroke="#2DD4BF" stroke-width="5" fill="none">
+        <circle cx="38" cy="34" r="12"/><path d="M18 86 Q18 58 38 58 Q58 58 58 86"/>
+        <circle cx="76" cy="38" r="9"/><path d="M62 86 Q62 62 76 62 Q90 62 90 86"/></g></svg>
+      <div class="lbl">Escorted at all times</div>
+      <div class="sub">Inside a controlled area</div>
+    </div>
+    <div class="card">
+      <svg width="110" height="110" viewBox="0 0 110 110"><g stroke="#2DD4BF" stroke-width="5" fill="none">
+        <path d="M22 70 Q22 34 55 34 Q88 34 88 70 Z"/>
+        <path d="M14 70 H96 M45 35 Q45 24 55 24 Q65 24 65 35"/></g></svg>
+      <div class="lbl">Strict safety rules</div>
+      <div class="sub">PPE &amp; briefing on arrival</div>
+    </div>
+  </div>
+
+  <div class="caption">Access is controlled — plan ahead</div>
+</div>
+
+<!-- ============ SCENE 8 — SECURITY / CLEARANCE ============ -->
+<div class="scene" id="s8">
+  <div class="notice">
+    <div class="tag">
+      <svg width="52" height="52" viewBox="0 0 52 52">
+        <path d="M26 6 L48 44 H4 Z" fill="none" stroke="#F5A623" stroke-width="4" stroke-linejoin="round"/>
+        <line x1="26" y1="20" x2="26" y2="32" stroke="#F5A623" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="26" cy="39" r="2.6" fill="#F5A623"/>
+      </svg>
+      <span class="t">SECURITY NOTICE</span>
+      <svg width="52" height="52" viewBox="0 0 52 52">
+        <path d="M26 6 L48 44 H4 Z" fill="none" stroke="#F5A623" stroke-width="4" stroke-linejoin="round"/>
+        <line x1="26" y1="20" x2="26" y2="32" stroke="#F5A623" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="26" cy="39" r="2.6" fill="#F5A623"/>
+      </svg>
+    </div>
+    <h2 class="head">NUCLEAR WEAPONS<br>LEVEL PROJECT</h2>
+    <p class="zone">Inside the PIDAS-protected restricted area</p>
+    <p class="zone-sub">PIDAS — Perimeter Intrusion Detection &amp; Assessment System</p>
+    <div class="req">
+      <div class="r1">DoE//Q&ensp;or&ensp;COSMIC TOP SECRET ATOMAL (CTS-A)</div>
+      <div class="r2">REQUIRED FOR THE SITE VISIT</div>
+    </div>
+    <p class="confirm">Confirm current requirements in the solicitation before attending.</p>
+  </div>
+</div>
+
+<!-- ============ SCENE 9 — CLOSING ============ -->
+<div class="scene" id="s9">
+  <svg class="bgart" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <g stroke="#12293D" stroke-width="2" fill="none" opacity="0.9">
+      <path d="M0 920 Q 240 890 480 920 T 960 920 T 1440 920 T 1920 920"/>
+      <path d="M0 980 Q 240 950 480 980 T 960 980 T 1440 980 T 1920 980"/>
+      <path d="M0 1040 Q 240 1010 480 1040 T 960 1040 T 1440 1040 T 1920 1040"/>
+    </g>
+  </svg>
+  <div class="lines">
+    <p class="big">See the <span class="accent">site</span>.</p>
+    <p class="big">Understand the <span class="accent">mission</span>.</p>
+    <p class="big">Build the <span class="accent">plan</span>.</p>
+    <div class="rule"></div>
+    <div class="foot1 mono">RFP N4425526RA021 · CMP DB — Modify EHW-2 for SLCM-N (B7137)</div>
+    <div class="foot2">Thank you for watching</div>
+  </div>
+</div>
+
+<script>
+  function showScene(n) {
+    document.querySelectorAll('.scene').forEach(function (el, i) {
+      el.classList.toggle('active', i === n - 1);
+    });
+  }
+  showScene(1);
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+build/
+vendor/
+*.wav
+__pycache__/
