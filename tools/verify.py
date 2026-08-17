@@ -7,6 +7,7 @@ black/silence anomalies, VO placement via volumedetect probes, and SRT sanity.
 Also extracts small check frames at each VO start and mid-transition for visual
 inspection. Exits non-zero on any failure.
 """
+import argparse
 import json
 import pathlib
 import re
@@ -14,6 +15,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# Edition-dependent; reassigned in main() (general keeps legacy paths/names).
 BUILD = ROOT / "build"
 MP4 = ROOT / "output" / "site-visit-explainer.mp4"
 SRT = ROOT / "output" / "captions.srt"
@@ -39,6 +41,16 @@ def mean_volume(start, length):
 
 
 def main():
+    global BUILD, MP4, SRT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--edition", default="general",
+                    choices=["general", "subs", "internal"])
+    args = ap.parse_args()
+    if args.edition != "general":
+        BUILD = ROOT / "build" / args.edition
+        MP4 = ROOT / "output" / f"site-visit-explainer-{args.edition}.mp4"
+        SRT = ROOT / "output" / f"captions-{args.edition}.srt"
+
     tl = json.loads((BUILD / "timeline.json").read_text())
     T = tl["T"]
     scenes = tl["scenes"]

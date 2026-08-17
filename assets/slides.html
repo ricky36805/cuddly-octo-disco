@@ -168,8 +168,8 @@
     </g>
   </svg>
   <div class="center">
-    <p class="eyebrow">Pre-Proposal · Job-Site Visit Briefing</p>
-    <h1 class="title">Why This <span class="accent">Site Visit</span><br>Exists</h1>
+    <p class="eyebrow" id="s1-eyebrow">Pre-Proposal · Job-Site Visit Briefing</p>
+    <h1 class="title" id="s1-title">Why This <span class="accent">Site Visit</span><br>Exists</h1>
     <div class="rule"></div>
     <p class="sub"><span class="mono">RFP N4425526RA021</span>&ensp;·&ensp;CMP DB — Modify EHW-2 for SLCM-N (B7137)</p>
   </div>
@@ -362,7 +362,7 @@
     </div>
   </div>
 
-  <div class="caption">One team — engineering design through construction, on an active base</div>
+  <div class="caption" id="s5-caption">One team — engineering design through construction, on an active base</div>
 </div>
 
 <!-- ============ SCENE 6 — WHY VISIT ============ -->
@@ -389,7 +389,7 @@
     </div>
   </div>
 
-  <div class="caption">Real conditions shape a smart, competitive proposal</div>
+  <div class="caption" id="s6-caption">Real conditions shape a smart, competitive proposal</div>
 </div>
 
 <!-- ============ SCENE 7 — LOGISTICS ============ -->
@@ -425,7 +425,7 @@
     </div>
   </div>
 
-  <div class="caption">Access is controlled — plan ahead</div>
+  <div class="caption" id="s7-caption">Access is controlled — plan ahead</div>
 </div>
 
 <!-- ============ SCENE 8 — SECURITY / CLEARANCE ============ -->
@@ -465,16 +465,48 @@
     </g>
   </svg>
   <div class="lines">
-    <p class="big">See the <span class="accent">site</span>.</p>
-    <p class="big">Understand the <span class="accent">mission</span>.</p>
-    <p class="big">Build the <span class="accent">plan</span>.</p>
+    <p class="big" id="s9-l1">See the <span class="accent">site</span>.</p>
+    <p class="big" id="s9-l2">Understand the <span class="accent">mission</span>.</p>
+    <p class="big" id="s9-l3">Build the <span class="accent">plan</span>.</p>
     <div class="rule"></div>
     <div class="foot1 mono">RFP N4425526RA021 · CMP DB — Modify EHW-2 for SLCM-N (B7137)</div>
-    <div class="foot2">Thank you for watching</div>
+    <div class="foot2" id="s9-foot2">Thank you for watching</div>
   </div>
 </div>
 
 <script>
+  // Audience-specific text overrides. 'general' is the base text in the markup.
+  var EDITIONS = {
+    general: {},
+    subs: {
+      's1-eyebrow': 'For Teaming Partners &amp; Subcontractors',
+      's1-title': 'Before You Price It,<br><span class="accent">Walk It</span>',
+      's5-caption': 'Structural · mechanical · electrical · security — where your trade fits',
+      's6-caption': 'Price reality, not assumptions',
+      's7-caption': 'Start access paperwork early',
+      's9-l1': 'See the <span class="accent">site</span>.',
+      's9-l2': 'Scope your <span class="accent">work</span>.',
+      's9-l3': 'Sharpen your <span class="accent">number</span>.',
+      's9-foot2': "We'll see you out there"
+    },
+    internal: {
+      's1-eyebrow': 'Pursuit Briefing — Internal',
+      's1-title': 'Why We&#8217;re <span class="accent">Walking</span><br><span class="accent">This Site</span>',
+      's5-caption': 'Full design-build ownership — concept through completion',
+      's6-caption': 'Site intel becomes the win plan',
+      's9-l1': '<span class="accent">Walk</span> it.',
+      's9-l2': '<span class="accent">Pressure-test</span> it.',
+      's9-l3': '<span class="accent">Win</span> it.',
+      's9-foot2': 'Pursuit briefing — internal'
+    }
+  };
+  function applyEdition(name) {
+    var ov = EDITIONS[name] || {};
+    Object.keys(ov).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.innerHTML = ov[id];
+    });
+  }
   function showScene(n) {
     document.querySelectorAll('.scene').forEach(function (el, i) {
       el.classList.toggle('active', i === n - 1);

@@ -17,9 +17,14 @@ import sys
 import textwrap
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BUILD = ROOT / "build"
 OUTPUT = ROOT / "output"
-SEGMENTS = sorted((ROOT / "narration" / "segments").glob("*.txt"))
+# Edition-dependent; assigned in main(). The general edition keeps the legacy
+# build/ root and unsuffixed output names so its shipped files stay stable.
+BUILD = ROOT / "build"
+SEGMENTS = []
+MP4_NAME = "site-visit-explainer.mp4"
+SRT_NAME = "captions.srt"
+POSTER_NAME = "poster.png"
 
 FPS = 30
 XF = 0.5          # crossfade seconds (exactly 15 frames)
@@ -213,7 +218,7 @@ def final_mux(tl):
         "-c:v", "libx264", "-preset", "slow", "-crf", "20",
         "-pix_fmt", "yuv420p", "-profile:v", "high",
         "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-shortest",
-        OUTPUT / "site-visit-explainer.mp4",
+        OUTPUT / MP4_NAME,
     ]
     run(cmd)
 
@@ -235,28 +240,39 @@ def write_srt(tl):
         start, end = s["S"], min(s["E"] + 0.2, nxt)
         wrapped = "\n".join(textwrap.wrap(text, width=48))
         lines.append(f"{idx + 1}\n{fmt_ts(start)} --> {fmt_ts(end)}\n{wrapped}\n")
-    (OUTPUT / "captions.srt").write_text("\n".join(lines))
-    print("wrote captions.srt")
+    (OUTPUT / SRT_NAME).write_text("\n".join(lines))
+    print(f"wrote {SRT_NAME}")
 
 
 def write_poster():
     run(
         ["ffmpeg", "-y", "-v", "error", "-i", BUILD / "scene_01.png",
-         "-vf", "scale=1920:1080:flags=lanczos", OUTPUT / "poster.png"]
+         "-vf", "scale=1920:1080:flags=lanczos", OUTPUT / POSTER_NAME]
     )
 
 
 def main():
+    global BUILD, SEGMENTS, MP4_NAME, SRT_NAME, POSTER_NAME
     ap = argparse.ArgumentParser()
+    ap.add_argument("--edition", default="general",
+                    choices=["general", "subs", "internal"])
     ap.add_argument("--no-music", action="store_true",
                     help="skip the ambient bed; voice-over only")
     args = ap.parse_args()
 
-    BUILD.mkdir(exist_ok=True)
+    ed = args.edition
+    if ed != "general":
+        BUILD = ROOT / "build" / ed
+        MP4_NAME = f"site-visit-explainer-{ed}.mp4"
+        SRT_NAME = f"captions-{ed}.srt"
+        POSTER_NAME = f"poster-{ed}.png"
+    SEGMENTS = sorted((ROOT / "narration" / ed).glob("*.txt"))
+
+    BUILD.mkdir(parents=True, exist_ok=True)
     OUTPUT.mkdir(exist_ok=True)
     assert len(SEGMENTS) == 9, f"expected 9 narration segments, found {len(SEGMENTS)}"
     for s in (BUILD / f"scene_{i:02d}.png" for i in range(1, 10)):
-        assert s.exists(), f"missing {s} — run tools/render_slides.py first"
+        assert s.exists(), f"missing {s} — run tools/render_slides.py --edition {ed} first"
 
     durations = synthesize()
     tl = compute_timeline(durations)
@@ -265,7 +281,7 @@ def main():
     final_mux(tl)
     write_srt(tl)
     write_poster()
-    print(f"done: {OUTPUT / 'site-visit-explainer.mp4'} (T={tl['T']:.2f}s)")
+    print(f"done: {OUTPUT / MP4_NAME} (T={tl['T']:.2f}s)")
 
 
 if __name__ == "__main__":

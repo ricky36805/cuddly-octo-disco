@@ -18,3 +18,16 @@ Target: ~90 s · 1920×1080 · 9 scenes · crossfade 0.5 s · narration leads ea
 Notes
 - Scene 8 wording (project classification level, PIDAS zone, DoE//Q / CTS-A requirement) was specified by the project team. The slide carries a "confirm current requirements in the solicitation" footer; re-verify against the RFP before wide distribution.
 - All visuals are original generated graphics (no photography); narration is synthetic (Piper TTS, `en-us-ryan-high`).
+
+## Editions
+
+The table above is the **general** edition. Two audience variants reuse the same
+scenes with different narration (`narration/subs/`, `narration/internal/`) and a
+handful of on-slide text overrides (scene 1 title/eyebrow, captions on scenes
+5–7, scene 9 lines — see `EDITIONS` in `assets/slides.html`). Scene 8 is
+identical in all editions.
+
+- **subs** — for teaming partners/subcontractors: where your trade fits, price
+  reality instead of assumptions, start clearance/access paperwork early.
+- **internal** — pursuit briefing: the opportunity, the site visit as the
+  intelligence pass feeding the win plan, clearance implications for staffing.

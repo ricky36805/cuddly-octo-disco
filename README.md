@@ -6,11 +6,16 @@ Northwest, Naval Base Kitsap–Bangor, WA). It answers, for a general audience:
 what is this project, what does the job entail, and why does the site visit
 exist?
 
-**Deliverables** (in [`output/`](output/)):
+**Deliverables** (in [`output/`](output/)) — three audience editions, same visuals and
+runtime, different narration/emphasis:
 
-- [`site-visit-explainer.mp4`](output/site-visit-explainer.mp4) — 1080p30, H.264 + AAC, faststart
-- [`captions.srt`](output/captions.srt) — sidecar subtitles matching the narration
-- [`poster.png`](output/poster.png) — title-card thumbnail
+| Edition | Audience | Video | Captions |
+|---|---|---|---|
+| general | Anyone — plain-English overview | [`site-visit-explainer.mp4`](output/site-visit-explainer.mp4) | [`captions.srt`](output/captions.srt) |
+| subs | Teaming partners / subcontractors | [`site-visit-explainer-subs.mp4`](output/site-visit-explainer-subs.mp4) | [`captions-subs.srt`](output/captions-subs.srt) |
+| internal | Internal team / leadership (pursuit briefing) | [`site-visit-explainer-internal.mp4`](output/site-visit-explainer-internal.mp4) | [`captions-internal.srt`](output/captions-internal.srt) |
+
+Each edition also has a `poster[-edition].png` title-card thumbnail.
 
 All visuals are original generated motion graphics (no photography). The
 narration is synthetic speech (Piper TTS, `en-us-ryan-high` voice).
@@ -26,11 +31,14 @@ narration is synthetic speech (Piper TTS, `en-us-ryan-high` voice).
 ```
 storyboard.md               scene-by-scene narration + visuals
 assets/slides.html          all 9 scenes (self-contained HTML/SVG, 1920×1080 each)
-narration/segments/NN.txt   voice-over text, one file per scene
-tools/render_slides.py      Playwright → build/scene_NN.png (3840×2160)
+                            + per-edition text overrides (applyEdition)
+narration/<edition>/NN.txt  voice-over text per scene (general | subs | internal)
+tools/render_slides.py      Playwright → build/[edition/]scene_NN.png (3840×2160)
 tools/build_video.py        TTS → timing table → Ken Burns clips → mix → mux
 tools/verify.py             sync/spec/audio verification suite
 ```
+
+All three tools accept `--edition general|subs|internal` (default `general`).
 
 ## Rebuilding
 
@@ -47,9 +55,9 @@ tar xzf piper_amd64.tar.gz && tar xzf voice-en-us-ryan-high.tar.gz   # into $PIP
 Then:
 
 ```sh
-python3 tools/render_slides.py                 # slides → build/scene_NN.png
-PIPER_DIR=/path/to/tts python3 tools/build_video.py   # add --no-music for VO only
-python3 tools/verify.py
+python3 tools/render_slides.py --edition subs        # slides → build/subs/scene_NN.png
+PIPER_DIR=/path/to/tts python3 tools/build_video.py --edition subs   # --no-music for VO only
+python3 tools/verify.py --edition subs
 ```
 
 Timing is drift-proof by construction: `tools/build_video.py` computes one
